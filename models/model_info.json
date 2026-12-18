@@ -1,0 +1,67 @@
+{
+  "framework": "TensorFlow/Keras",
+  "architecture": "MobileNetV2 (à entraîner)",
+  "input_size": [
+    224,
+    224,
+    3
+  ],
+  "normalization": "pixels / 127.5 - 1, soit [-1, 1]",
+  "classes": [
+    {
+      "folder": "Tomato___Bacterial_spot",
+      "label": "Tache bactérienne",
+      "advice": "Conseil à compléter."
+    },
+    {
+      "folder": "Tomato___Early_blight",
+      "label": "Alternariose",
+      "advice": "Conseil à compléter."
+    },
+    {
+      "folder": "Tomato___Late_blight",
+      "label": "Mildiou",
+      "advice": "Conseil à compléter."
+    },
+    {
+      "folder": "Tomato___Leaf_Mold",
+      "label": "Cladosporiose",
+      "advice": "Conseil à compléter."
+    },
+    {
+      "folder": "Tomato___Septoria_leaf_spot",
+      "label": "Septoriose",
+      "advice": "Conseil à compléter."
+    },
+    {
+      "folder": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "label": "Acariens (tétranyque tisserand)",
+      "advice": "Conseil à compléter."
+    },
+    {
+      "folder": "Tomato___Target_Spot",
+      "label": "Corynesporiose (target spot)",
+      "advice": "Conseil à compléter."
+    },
+    {
+      "folder": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "label": "Virus de l'enroulement jaune (TYLCV)",
+      "advice": "Conseil à compléter."
+    },
+    {
+      "folder": "Tomato___Tomato_mosaic_virus",
+      "label": "Virus de la mosaïque",
+      "advice": "Conseil à compléter."
+    },
+    {
+      "folder": "Tomato___healthy",
+      "label": "Plante saine",
+      "advice": "Conseil à compléter."
+    }
+  ],
+  "metrics": {},
+  "limits": [
+    "Reconnaît uniquement les feuilles de tomate et les 10 classes listées.",
+    "Entraîné sur des photos à fond uni : performances plus faibles possibles en plein champ."
+  ]
+}

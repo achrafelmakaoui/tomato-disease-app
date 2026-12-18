@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pillow
+numpy
+streamlit
+pandas
+requests
+pytest
+httpx
