@@ -8,3 +8,4 @@ pandas
 requests
 pytest
 httpx
+tensorflow==2.22.0

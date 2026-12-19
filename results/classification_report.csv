@@ -1,0 +1,14 @@
+classe,precision,recall,f1-score,support
+Tache bactérienne,0.9217,0.9815,0.9507,324.0
+Alternariose,0.8561,0.7793,0.8159,145.0
+Mildiou,0.8917,0.9756,0.9318,287.0
+Cladosporiose,1.0,0.8194,0.9008,144.0
+Septoriose,0.9752,0.8906,0.931,265.0
+Acariens (tétranyque tisserand),0.9755,0.9484,0.9618,252.0
+Corynesporiose (target spot),0.9387,0.9567,0.9476,208.0
+Virus de l'enroulement jaune (TYLCV),0.9913,0.9938,0.9925,804.0
+Virus de la mosaïque,0.8235,1.0,0.9032,56.0
+Plante saine,0.9877,1.0,0.9938,240.0
+accuracy,0.9534,0.9534,0.9534,0.9534
+macro avg,0.9361,0.9345,0.9329,2725.0
+weighted avg,0.955,0.9534,0.9529,2725.0

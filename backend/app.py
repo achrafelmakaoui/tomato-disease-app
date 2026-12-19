@@ -14,7 +14,7 @@ MODEL_PATH = MODELS_DIR / "best_model.keras"
 INFO = json.loads((MODELS_DIR / "model_info.json").read_text(encoding="utf-8"))
 
 MAX_FILE_SIZE = 5 * 1024 * 1024  # 5 Mo
-CONFIDENCE_THRESHOLD = 0.60  # à ajuster sur le jeu de validation
+CONFIDENCE_THRESHOLD = 0.80  # choisi sur le jeu de validation
 
 model = None  # reste None tant que best_model.keras n'existe pas (mode démo)
 
