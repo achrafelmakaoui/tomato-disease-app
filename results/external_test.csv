@@ -1,0 +1,70 @@
+fichier,reel,predit,confiance,correct
+%2320+Bacterial+Spot+and+Speck.jpg,Tache bactérienne,Mildiou,0.897,False
+07.17.18-Common_Tomato_Diseases_Canker-258x300.jpg,Tache bactérienne,Mildiou,0.891,False
+Bacterial_spots563.jpg,Tache bactérienne,Mildiou,0.877,False
+Tom_Bact3.jpg,Tache bactérienne,Mildiou,1.0,False
+Tom_Bact7.jpg,Tache bactérienne,Alternariose,0.977,False
+Tomato%2BBacterial%2BSpot%2Bon%2BLeaves.jpg,Tache bactérienne,Alternariose,0.992,False
+bact-spot-fig-1.jpg,Tache bactérienne,Alternariose,0.824,False
+tomato_V8.jpg,Tache bactérienne,Tache bactérienne,0.998,True
+tomato_bacterial-speck_01_zoom.jpg,Tache bactérienne,Alternariose,0.988,False
+039b47d574bc4bb8a14259a1cd96a741.jpg,Alternariose,Alternariose,0.927,True
+100983448.jpg,Alternariose,Alternariose,0.998,True
+1234080-Early-Blight.jpg,Alternariose,Mildiou,0.997,False
+Shoemaker_7068.JPG.jpg,Alternariose,Alternariose,0.765,True
+bugs-and-blight-061.jpg,Alternariose,Mildiou,0.712,False
+dscn3175.jpg,Alternariose,Alternariose,0.911,True
+early_blight1-150x150.jpg,Alternariose,Alternariose,0.997,True
+earlyblight21_.jpg,Alternariose,Mildiou,0.974,False
+tomato_early-blight_01_zoom.jpg,Alternariose,Alternariose,0.999,True
+110822-206-Tomato-blight.jpg,Mildiou,Mildiou,0.938,True
+18c.jpg,Mildiou,Mildiou,0.981,True
+636368370164094909-late-blight-15-.jpg,Mildiou,Mildiou,0.991,True
+70.jpg,Mildiou,Alternariose,0.762,False
+E%29Tomato-late-blight-foliar.jpg,Mildiou,Mildiou,0.962,True
+IMG_5808.jpg,Mildiou,Mildiou,0.835,True
+LateBlt09_06.jpg,Mildiou,Mildiou,0.714,True
+dsc_8148cs.jpg,Mildiou,Mildiou,0.969,True
+image.jpg,Mildiou,Mildiou,0.942,True
+late_blight_tomato_leaf_spore1x1200.jpg,Mildiou,Mildiou,0.997,True
+49%20Leafmold%20Bottom.jpg,Cladosporiose,Alternariose,0.91,False
+50%20Leafmold%20Top.jpg,Cladosporiose,Alternariose,0.996,False
+BIGSD.jpg,Cladosporiose,Alternariose,0.996,False
+black_leaf_mold_in_zina_tina.jpg,Cladosporiose,Mildiou,0.759,False
+dscn6689.jpg,Cladosporiose,Alternariose,0.877,False
+fungus-univ-of-minnesoeta.jpg,Cladosporiose,Alternariose,0.906,False
+0.jpg,Septoriose,Mildiou,0.975,False
+2STEM.jpg,Septoriose,Alternariose,0.537,False
+2septoria-tomato.jpg,Septoriose,Septoriose,0.831,True
+55830b60a7cf2.image.jpg,Septoriose,Septoriose,0.496,True
+6134794031202304.jpeg.jpg,Septoriose,Tache bactérienne,0.407,False
+636227737977191231-septoria-leaf-spot-VT.jpg,Septoriose,Alternariose,0.97,False
+6447731_orig.jpg,Septoriose,Septoriose,0.954,True
+7-17-Photo3_Septoria-MARY.jpg,Septoriose,Alternariose,0.536,False
+RARZ4.jpg,Septoriose,Alternariose,0.829,False
+early-blight-septoria-ls-fig-3.jpg,Septoriose,Tache bactérienne,0.55,False
+sept4disease-019.jpg,Septoriose,Alternariose,0.993,False
+11-40580_5.jpg,Virus de l'enroulement jaune (TYLCV),Virus de l'enroulement jaune (TYLCV),0.958,True
+17fc47.jpg,Virus de l'enroulement jaune (TYLCV),Alternariose,0.898,False
+8226402877_9abf151b5b_b.jpg,Virus de l'enroulement jaune (TYLCV),Mildiou,0.981,False
+fwa2013313115151.jpg,Virus de l'enroulement jaune (TYLCV),Alternariose,0.57,False
+glyphosate.jpg,Virus de l'enroulement jaune (TYLCV),Mildiou,0.876,False
+tylcv-seminar-1-638.jpg,Virus de l'enroulement jaune (TYLCV),Mildiou,0.878,False
+9511.img.jpg,Virus de la mosaïque,Alternariose,0.995,False
+D%29AlfMov.jpg,Virus de la mosaïque,Mildiou,0.99,False
+Tomato-Mosaic-1wdr2jx-300x225.jpg,Virus de la mosaïque,Mildiou,0.961,False
+everystockphoto-21099455-l.jpg,Virus de la mosaïque,Mildiou,0.902,False
+ill-tomato-of-tomato-mosaic-virus-DBE17N.jpg,Virus de la mosaïque,Alternariose,0.942,False
+page_2.jpg,Virus de la mosaïque,Mildiou,0.931,False
+tmv-tomato-34.jpg,Virus de la mosaïque,Mildiou,0.57,False
+tmv-tomato-9.jpg,Virus de la mosaïque,Mildiou,1.0,False
+toma_TMV.jpg,Virus de la mosaïque,Mildiou,0.636,False
+tomato_virus_04_zoom.jpg,Virus de la mosaïque,Mildiou,0.881,False
+1684.jpg,Plante saine,Mildiou,0.998,False
+2013-08-20-06.jpg,Plante saine,Alternariose,0.998,False
+90e2c0.jpg,Plante saine,Mildiou,0.849,False
+DSCN1015.JPG.jpg,Plante saine,Mildiou,0.984,False
+IMG_1246.jpg,Plante saine,Mildiou,0.975,False
+Tomato59.JPG.jpg,Plante saine,Alternariose,0.942,False
+Tomato_leaf.jpg,Plante saine,Virus de l'enroulement jaune (TYLCV),0.698,False
+main-qimg-d9c2a93f60568485c989670d9bbf703b.jpg,Plante saine,Mildiou,0.614,False

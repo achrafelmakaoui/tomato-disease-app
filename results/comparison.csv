@@ -1,0 +1,3 @@
+modele,accuracy,precision_macro,recall_macro,f1_macro,parametres
+Petit CNN,0.9134,0.8758,0.902,0.8842,392426
+MobileNetV2,0.9534,0.9361,0.9345,0.9329,2270794

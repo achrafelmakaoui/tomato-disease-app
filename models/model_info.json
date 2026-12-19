@@ -1,6 +1,6 @@
 {
   "framework": "TensorFlow/Keras",
-  "architecture": "MobileNetV2 (à entraîner)",
+  "architecture": "MobileNetV2 pré-entraîné sur ImageNet, ajusté sur PlantVillage et PlantDoc",
   "input_size": [
     224,
     224,
@@ -59,9 +59,16 @@
       "advice": "Conseil à compléter."
     }
   ],
-  "metrics": {},
+  "metrics": {
+    "accuracy": 0.9409,
+    "precision_macro": 0.9319,
+    "recall_macro": 0.9308,
+    "f1_macro": 0.9298,
+    "images_test": 2725,
+    "accuracy_photos_reelles": 0.5217
+  },
   "limits": [
     "Reconnaît uniquement les feuilles de tomate et les 10 classes listées.",
-    "Entraîné sur des photos à fond uni : performances plus faibles possibles en plein champ."
+    "Moins fiable sur des photos réelles : 52% de bonnes réponses sur 69 photos (PlantDoc)."
   ]
 }
