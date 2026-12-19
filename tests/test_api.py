@@ -7,13 +7,23 @@ from fastapi.testclient import TestClient
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backend"))
+import database  # noqa: E402
 from app import MAX_FILE_SIZE, app  # noqa: E402
 
 
 @pytest.fixture(scope="module")
-def client():
+def client(tmp_path_factory):
+    # Base temporaire pour ne pas toucher à la vraie
+    database.DB_PATH = tmp_path_factory.mktemp("db") / "test.db"
     with TestClient(app) as test_client:
         yield test_client
+
+
+def send_image(client):
+    """Envoie une image de test et retourne la réponse."""
+    buffer = io.BytesIO()
+    Image.new("RGB", (300, 200), "green").save(buffer, "JPEG")
+    return client.post("/predict", files={"file": ("f.jpg", buffer.getvalue(), "image/jpeg")})
 
 
 def test_health(client):
@@ -25,9 +35,7 @@ def test_model_info(client):
 
 
 def test_predict(client):
-    buffer = io.BytesIO()
-    Image.new("RGB", (300, 200), "green").save(buffer, "JPEG")
-    response = client.post("/predict", files={"file": ("f.jpg", buffer.getvalue(), "image/jpeg")})
+    response = send_image(client)
     assert response.status_code == 200
     body = response.json()
     assert len(body["top3"]) == 3
@@ -48,3 +56,18 @@ def test_file_too_large(client):
 
 def test_missing_file(client):
     assert client.post("/predict").status_code == 422
+
+
+def test_history(client):
+    prediction = send_image(client).json()
+    history = client.get("/history").json()
+    assert history[0]["id"] == prediction["id"]
+    assert history[0]["class"] == prediction["class"]
+    assert len(client.get("/history?limit=1").json()) == 1
+    assert client.get("/history?limit=0").status_code == 422
+
+
+def test_invalid_image_is_not_saved(client):
+    before = len(client.get("/history").json())
+    client.post("/predict", files={"file": ("f.jpg", b"not an image", "image/jpeg")})
+    assert len(client.get("/history").json()) == before

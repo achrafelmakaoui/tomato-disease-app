@@ -5,8 +5,9 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 import numpy as np
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 
+import database
 from preprocessing import prepare_bytes
 
 MODELS_DIR = Path(__file__).resolve().parent.parent / "models"
@@ -21,8 +22,9 @@ model = None  # reste None tant que best_model.keras n'existe pas (mode démo)
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    """Charge le modèle une seule fois, au démarrage."""
+    """Prépare la base de données et charge le modèle une seule fois, au démarrage."""
     global model
+    database.init_db()
     if MODEL_PATH.exists():
         import keras
 
@@ -69,14 +71,24 @@ def predict(file: UploadFile = File(...)):
     classes = INFO["classes"]
     best = classes[top[0]]
     confidence = float(probabilities[top[0]])
+    uncertain = confidence < CONFIDENCE_THRESHOLD
+    processing_time_ms = round((time.perf_counter() - start) * 1000, 1)
+    prediction_id = database.save_prediction(file.filename or "", best["label"], confidence, uncertain)
     return {
+        "id": prediction_id,
         "class": best["label"],
         "confidence": confidence,
         "top3": [
             {"class": classes[i]["label"], "probability": float(probabilities[i])} for i in top
         ],
-        "processing_time_ms": round((time.perf_counter() - start) * 1000, 1),
+        "processing_time_ms": processing_time_ms,
         "advice": best["advice"],
-        "uncertain": confidence < CONFIDENCE_THRESHOLD,
+        "uncertain": uncertain,
         "demo": model is None,
     }
+
+
+@app.get("/history")
+def history(limit: int = Query(50, ge=1, le=500)):
+    """Retourne les dernières prédictions."""
+    return database.get_predictions(limit)
