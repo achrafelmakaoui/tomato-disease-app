@@ -1,0 +1,3 @@
+modele,PlantVillage accuracy,PlantVillage F1,Photos réelles accuracy,Bonnes réponses sur 69,"Erreurs avec confiance >= 0,80"
+Avant,0.9534,0.9329,0.2899,20,37
+Après,0.9409,0.9298,0.5217,36,7
