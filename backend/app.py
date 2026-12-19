@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 from fastapi import FastAPI, File, HTTPException, Query, Response, UploadFile
+from pydantic import BaseModel
 
 import database
 from preprocessing import prepare_bytes
@@ -37,6 +38,13 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Maladies de la tomate", lifespan=lifespan)
+
+
+class Feedback(BaseModel):
+    """Avis de l'utilisateur sur une prédiction."""
+
+    id: int
+    correct: bool
 
 
 def predict_probabilities(image: np.ndarray) -> np.ndarray:
@@ -109,3 +117,11 @@ def export():
         media_type="text/csv; charset=utf-8",
         headers={"Content-Disposition": "attachment; filename=historique.csv"},
     )
+
+
+@app.post("/feedback")
+def feedback(data: Feedback):
+    """Enregistre si la prédiction était correcte ou non."""
+    if not database.save_feedback(data.id, data.correct):
+        raise HTTPException(404, "Prédiction introuvable.")
+    return {"status": "ok"}

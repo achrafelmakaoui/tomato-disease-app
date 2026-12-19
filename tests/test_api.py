@@ -81,3 +81,15 @@ def test_export(client):
     lines = response.content.decode("utf-8-sig").splitlines()
     assert lines[0] == "id;created_at;filename;class;confidence;uncertain;correct"
     assert lines[1].startswith(f"{prediction['id']};")
+
+
+def test_feedback(client):
+    prediction = send_image(client).json()
+    response = client.post("/feedback", json={"id": prediction["id"], "correct": True})
+    assert response.status_code == 200
+    assert client.get("/history").json()[0]["correct"] is True
+
+
+def test_feedback_errors(client):
+    assert client.post("/feedback", json={"id": 999999, "correct": True}).status_code == 404
+    assert client.post("/feedback", json={"id": 1}).status_code == 422
