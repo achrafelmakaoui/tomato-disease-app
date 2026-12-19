@@ -71,3 +71,13 @@ def test_invalid_image_is_not_saved(client):
     before = len(client.get("/history").json())
     client.post("/predict", files={"file": ("f.jpg", b"not an image", "image/jpeg")})
     assert len(client.get("/history").json()) == before
+
+
+def test_export(client):
+    prediction = send_image(client).json()
+    response = client.get("/export")
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/csv")
+    lines = response.content.decode("utf-8-sig").splitlines()
+    assert lines[0] == "id;created_at;filename;class;confidence;uncertain;correct"
+    assert lines[1].startswith(f"{prediction['id']};")

@@ -1,11 +1,13 @@
 """API de prédiction des maladies de la tomate."""
+import csv
+import io
 import json
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 import numpy as np
-from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from fastapi import FastAPI, File, HTTPException, Query, Response, UploadFile
 
 import database
 from preprocessing import prepare_bytes
@@ -92,3 +94,18 @@ def predict(file: UploadFile = File(...)):
 def history(limit: int = Query(50, ge=1, le=500)):
     """Retourne les dernières prédictions."""
     return database.get_predictions(limit)
+
+
+@app.get("/export")
+def export():
+    """Retourne tout l'historique dans un fichier CSV."""
+    columns = ["id", "created_at", "filename", "class", "confidence", "uncertain", "correct"]
+    output = io.StringIO()
+    writer = csv.DictWriter(output, fieldnames=columns, delimiter=";")
+    writer.writeheader()
+    writer.writerows(database.get_predictions())
+    return Response(
+        output.getvalue().encode("utf-8-sig"),  # les accents s'affichent bien dans Excel
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": "attachment; filename=historique.csv"},
+    )
