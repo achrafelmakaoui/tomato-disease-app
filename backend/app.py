@@ -1,12 +1,16 @@
 """API de prédiction des maladies de la tomate."""
+import csv
+import io
 import json
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 import numpy as np
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, Query, Response, UploadFile
+from pydantic import BaseModel
 
+import database
 from preprocessing import prepare_bytes
 
 MODELS_DIR = Path(__file__).resolve().parent.parent / "models"
@@ -21,8 +25,9 @@ model = None  # reste None tant que best_model.keras n'existe pas (mode démo)
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    """Charge le modèle une seule fois, au démarrage."""
+    """Prépare la base de données et charge le modèle une seule fois, au démarrage."""
     global model
+    database.init_db()
     if MODEL_PATH.exists():
         import keras
 
@@ -33,6 +38,13 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Maladies de la tomate", lifespan=lifespan)
+
+
+class Feedback(BaseModel):
+    """Avis de l'utilisateur sur une prédiction."""
+
+    id: int
+    correct: bool
 
 
 def predict_probabilities(image: np.ndarray) -> np.ndarray:
@@ -69,14 +81,47 @@ def predict(file: UploadFile = File(...)):
     classes = INFO["classes"]
     best = classes[top[0]]
     confidence = float(probabilities[top[0]])
+    uncertain = confidence < CONFIDENCE_THRESHOLD
+    processing_time_ms = round((time.perf_counter() - start) * 1000, 1)
+    prediction_id = database.save_prediction(file.filename or "", best["label"], confidence, uncertain)
     return {
+        "id": prediction_id,
         "class": best["label"],
         "confidence": confidence,
         "top3": [
             {"class": classes[i]["label"], "probability": float(probabilities[i])} for i in top
         ],
-        "processing_time_ms": round((time.perf_counter() - start) * 1000, 1),
+        "processing_time_ms": processing_time_ms,
         "advice": best["advice"],
-        "uncertain": confidence < CONFIDENCE_THRESHOLD,
+        "uncertain": uncertain,
         "demo": model is None,
     }
+
+
+@app.get("/history")
+def history(limit: int = Query(50, ge=1, le=500)):
+    """Retourne les dernières prédictions."""
+    return database.get_predictions(limit)
+
+
+@app.get("/export")
+def export():
+    """Retourne tout l'historique dans un fichier CSV."""
+    columns = ["id", "created_at", "filename", "class", "confidence", "uncertain", "correct"]
+    output = io.StringIO()
+    writer = csv.DictWriter(output, fieldnames=columns, delimiter=";")
+    writer.writeheader()
+    writer.writerows(database.get_predictions())
+    return Response(
+        output.getvalue().encode("utf-8-sig"),  # les accents s'affichent bien dans Excel
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": "attachment; filename=historique.csv"},
+    )
+
+
+@app.post("/feedback")
+def feedback(data: Feedback):
+    """Enregistre si la prédiction était correcte ou non."""
+    if not database.save_feedback(data.id, data.correct):
+        raise HTTPException(404, "Prédiction introuvable.")
+    return {"status": "ok"}
