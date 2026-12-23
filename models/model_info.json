@@ -11,52 +11,72 @@
     {
       "folder": "Tomato___Bacterial_spot",
       "label": "Tache bactérienne",
-      "advice": "Conseil à compléter."
+      "advice": "Retirez les feuilles tachées, arrosez au pied sans mouiller le feuillage et ne touchez pas les plants quand ils sont humides : la bactérie se transmet par les mains et les outils. Ne gardez pas les graines des plants malades.",
+      "source": "UMN Extension",
+      "source_url": "https://extension.umn.edu/plant-diseases/tomato-leaf-spot-diseases"
     },
     {
       "folder": "Tomato___Early_blight",
       "label": "Alternariose",
-      "advice": "Conseil à compléter."
+      "advice": "Retirez les feuilles tachées, sans dépasser un tiers du feuillage. Arrosez au pied, paillez le sol et espacez les plants. Attendez deux ans avant de replanter des tomates au même endroit.",
+      "source": "UMN Extension",
+      "source_url": "https://extension.umn.edu/plant-diseases/tomato-leaf-spot-diseases"
     },
     {
       "folder": "Tomato___Late_blight",
       "label": "Mildiou",
-      "advice": "Conseil à compléter."
+      "advice": "Maladie très contagieuse : agissez vite. Arrachez les plants atteints, enfermez-les dans un sac plastique et jetez-les. Ne les mettez pas au compost. Surveillez aussi les pommes de terre voisines.",
+      "source": "UMD Extension",
+      "source_url": "https://www.extension.umd.edu/node/2731"
     },
     {
       "folder": "Tomato___Leaf_Mold",
       "label": "Cladosporiose",
-      "advice": "Conseil à compléter."
+      "advice": "Réduisez l'humidité, surtout sous serre : aérez et faites circuler l'air. Évitez l'arrosage par-dessus, qui propage la maladie d'un plant à l'autre.",
+      "source": "UMN Extension",
+      "source_url": "https://extension.umn.edu/disease-management/tomato-leaf-mold"
     },
     {
       "folder": "Tomato___Septoria_leaf_spot",
       "label": "Septoriose",
-      "advice": "Conseil à compléter."
+      "advice": "Retirez les feuilles tachées, en commençant par le bas du plant. Arrosez au pied, paillez le sol et tuteurez les plants pour que les feuilles sèchent vite.",
+      "source": "UMN Extension",
+      "source_url": "https://extension.umn.edu/plant-diseases/tomato-leaf-spot-diseases"
     },
     {
       "folder": "Tomato___Spider_mites Two-spotted_spider_mite",
       "label": "Acariens (tétranyque tisserand)",
-      "advice": "Conseil à compléter."
+      "advice": "Rincez les plants avec un jet d'eau puissant pour décrocher les acariens. Évitez que les plants manquent d'eau et que la poussière s'accumule sur les feuilles.",
+      "source": "USU Extension",
+      "source_url": "https://extension.usu.edu/pests/ipm/notes_ag/veg-spider-mites"
     },
     {
       "folder": "Tomato___Target_Spot",
       "label": "Corynesporiose (target spot)",
-      "advice": "Conseil à compléter."
+      "advice": "Retirez les débris de plants atteints, car le champignon peut y survivre, et changez l'emplacement des cultures. Pour un traitement, demandez conseil à un spécialiste local.",
+      "source": "World Vegetable Center",
+      "source_url": "https://worldveg.tind.io/record/39590/files/f0164.pdf"
     },
     {
       "folder": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
       "label": "Virus de l'enroulement jaune (TYLCV)",
-      "advice": "Conseil à compléter."
+      "advice": "Retirez rapidement les plants atteints et protégez les autres contre les mouches blanches (aleurodes), qui transmettent le virus, par exemple avec un filet à mailles fines. Désherbez autour des plants.",
+      "source": "UC IPM",
+      "source_url": "https://ipm.ucanr.edu/agriculture/tomato/tomato-yellow-leaf-curl/"
     },
     {
       "folder": "Tomato___Tomato_mosaic_virus",
       "label": "Virus de la mosaïque",
-      "advice": "Conseil à compléter."
+      "advice": "Aucun produit ne guérit ce virus. Retirez les plants suspects, puis lavez-vous les mains et nettoyez les outils, car le virus se transmet par contact.",
+      "source": "UMN Extension",
+      "source_url": "https://extension.umn.edu/disease-management/tomato-viruses"
     },
     {
       "folder": "Tomato___healthy",
       "label": "Plante saine",
-      "advice": "Conseil à compléter."
+      "advice": "Aucune maladie détectée. Continuez à surveiller les feuilles du bas, à arroser au pied et à garder de l'espace entre les plants.",
+      "source": "UMN Extension",
+      "source_url": "https://extension.umn.edu/plant-diseases/tomato-leaf-spot-diseases"
     }
   ],
   "metrics": {

@@ -104,6 +104,9 @@ def show_model():
     st.write("**Limites :**")
     for limit in info["limits"]:
         st.write(f"- {limit}")
+    st.subheader("Sources des conseils")
+    for item in info["classes"]:
+        st.write(f"- {item['label']} : [{item['source']}]({item['source_url']})")
     st.info("Les prédictions sont produites par une intelligence artificielle.")
 
 
