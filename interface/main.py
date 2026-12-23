@@ -8,7 +8,7 @@ import streamlit as st
 
 API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
 EXAMPLE_IMAGE = Path(__file__).resolve().parent / "assets" / "exemple.jpg"
-PAGES = ["Accueil", "Prédiction", "Résultats", "Modèle"]
+PAGES = ["Accueil", "Prédiction", "Résultats", "Historique", "Modèle"]
 
 st.set_page_config(page_title="Maladies de la tomate", page_icon="🍅")
 
@@ -125,6 +125,37 @@ def show_feedback(result: dict):
         st.rerun()
 
 
+def show_history():
+    st.title("Historique")
+    history = call_api("GET", "/history", params={"limit": 500})
+    if history is None:
+        return
+    if not history:
+        st.info("Aucune prédiction enregistrée.")
+        return
+
+    table = pd.DataFrame(history)
+    opinions = table["correct"].dropna()
+    left, middle, right = st.columns(3)
+    left.metric("Prédictions", len(table))
+    middle.metric("Avis reçus", len(opinions))
+    right.metric("Jugées correctes", f"{opinions.astype(bool).mean():.0%}" if len(opinions) else "-")
+
+    table["confidence"] = (table["confidence"] * 100).round(1)
+    table["uncertain"] = table["uncertain"].map({True: "Oui", False: "Non"})
+    table["correct"] = table["correct"].map({True: "Correcte", False: "Incorrecte"}).fillna("-")
+    table = table[["created_at", "filename", "class", "confidence", "uncertain", "correct"]]
+    table.columns = ["Date", "Fichier", "Classe", "Confiance (%)", "Incertain", "Avis"]
+    st.dataframe(table, hide_index=True)
+
+    try:
+        export = requests.request("GET", API_URL + "/export", timeout=30)
+        export.raise_for_status()
+        st.download_button("Télécharger en CSV", export.content, "historique.csv", "text/csv")
+    except requests.RequestException:
+        st.error("Le fichier CSV n'est pas disponible.")
+
+
 def show_model():
     st.title("Informations sur le modèle")
     info = call_api("GET", "/model-info")
@@ -153,5 +184,6 @@ st.sidebar.radio("Navigation", PAGES, key="page")
     "Accueil": show_home,
     "Prédiction": show_prediction,
     "Résultats": show_results,
+    "Historique": show_history,
     "Modèle": show_model,
 }[st.session_state.page]()
