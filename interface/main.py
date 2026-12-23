@@ -105,6 +105,24 @@ def show_results():
 
     st.subheader("Conseil (à confirmer)" if result["uncertain"] else "Conseil")
     st.write(result["advice"])
+    show_feedback(result)
+
+
+def show_feedback(result: dict):
+    """Demande à l'utilisateur si la prédiction était correcte."""
+    st.subheader("Cette prédiction est-elle correcte ?")
+    if result.get("feedback_sent"):
+        st.info("Merci, votre avis est enregistré.")
+        return
+    yes, no = st.columns(2)
+    correct = None
+    if yes.button("✅ Correcte", width="stretch"):
+        correct = True
+    if no.button("❌ Incorrecte", width="stretch"):
+        correct = False
+    if correct is not None and call_api("POST", "/feedback", json={"id": result["id"], "correct": correct}):
+        result["feedback_sent"] = True
+        st.rerun()
 
 
 def show_model():
