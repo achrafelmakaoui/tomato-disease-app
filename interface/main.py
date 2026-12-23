@@ -1,11 +1,13 @@
 """Interface Streamlit : elle communique avec l'API uniquement par HTTP."""
 import os
+from pathlib import Path
 
 import pandas as pd
 import requests
 import streamlit as st
 
 API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
+EXAMPLE_IMAGE = Path(__file__).resolve().parent / "assets" / "exemple.jpg"
 PAGES = ["Accueil", "Prédiction", "Résultats", "Modèle"]
 
 st.set_page_config(page_title="Maladies de la tomate", page_icon="🍅")
@@ -32,8 +34,19 @@ def go_to(page: str):
 
 def show_home():
     st.title("🍅 Maladies de la tomate")
-    st.write("Déposez la photo d'une feuille de tomate pour identifier une maladie probable.")
-    st.button("Commencer", type="primary", on_click=go_to, args=("Prédiction",))
+    st.write(
+        "Certaines maladies de la tomate se ressemblent et sont difficiles à reconnaître. "
+        "Déposez la photo d'une feuille pour obtenir la maladie probable, "
+        "le niveau de confiance et un conseil."
+    )
+    left, right = st.columns(2)
+    left.image(str(EXAMPLE_IMAGE), caption="Exemple : feuille atteinte de mildiou", width=300)
+    right.subheader("Pour un bon résultat")
+    right.write("- Une seule feuille par photo")
+    right.write("- Un fond uni, sans autres plantes")
+    right.write("- Une photo nette et bien éclairée")
+    right.button("Commencer", type="primary", on_click=go_to, args=("Prédiction",))
+    st.caption("Prototype pédagogique : il ne remplace pas l'avis d'un spécialiste.")
 
 
 def show_prediction():
